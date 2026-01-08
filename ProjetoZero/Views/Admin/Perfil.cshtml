@@ -1,0 +1,43 @@
+
+@model ProjetoZero.Models.Cliente
+@{
+    var tipos = new List<SelectListItem>
+{
+        new SelectListItem{ Value = "admin", Text = "Administrador"},
+        new SelectListItem{ Value = "comum", Text = "Usuário comum"}
+    };
+}
+
+<form method="post">
+    <div class="d-flex align-items-center " style="height: 85vh; margin-left: 37%; ">
+        <div class="bg-dark text-white p-3 border rounded p-4 ">
+            <div class="mb-3 m-lg-3">
+                <h3>Perfil:</h3>
+                <p style="color: indianred">@TempData["Menssage"]</p>
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Nome:</label> <br />
+                @Html.TextBoxFor(m => m.Name, new { required = "required" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>E-mail:</label> <br />
+                @Html.TextBoxFor(m => m.Email, new { required = "required" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Senha:</label> <br />
+                @Html.TextBoxFor(m => m.Senha, new {autocomplete = "off", id = "inputPassword", required = "required" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Tipo:</label><br />
+                @Html.DropDownListFor(m => m.Tipo, tipos, "Selecione", new { @class = "btn btn-dark dropdown-toggle", required = "required" })<br /> <br />
+            </div>
+            <div class="col-sm-10" style="margin-left: 33%">
+                <button type="submit" class="btn btn-success">
+                    Salvar
+                </button>
+                <a class="btn btn-danger" href="Delete/@Session["UsuarioId"]" onclick="return confirm('Deseja se desativar ?')">Deletar</a>
+            </div>
+        </div>
+    </div>
+</form>
+

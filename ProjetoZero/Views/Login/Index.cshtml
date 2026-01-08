@@ -1,0 +1,47 @@
+﻿@model ProjetoZero.Models.Cliente
+@Styles.Render("~/Content/css")
+@Scripts.Render("~/bundles/modernizr")
+
+<form method="post">
+    <div class="d-flex align-items-center " style="height: 100vh; margin-left: 35%;">
+        <div class="bg-dark text-white p-3 border rounded p-3">
+            <h2>Login:</h2>
+            <label style="color: indianred;">
+                    @TempData["Menssage"]
+            </label>
+
+            <div class="form-group row" style="margin-bottom: 10px">
+                <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
+                <div class="col-sm-10">
+                    <input type="text" name="Email" class="form-control-plaintext" id="inputPassword" placeholder="email@exemple.com" style="color: dimgray; margin-left: 2vh">
+
+                </div>
+            </div>
+            <div class="form-group row" style="margin-bottom: 10px">
+                <label for="inputPassword" class="col-sm-2 col-form-label">Senha:</label>
+                <div class="col-sm-10" style="color: darkseagreen">
+                    <input type="password" name="Senha" class="form-control-plaintext" id="inputPassword" placeholder="Password" autocomplete="off" style="color: dimgray; margin-left: 2vh;">
+                </div>
+                <nav class="nav">
+                    @Html.ActionLink("Cadastro", "Create", "Cliente", new { area = "" }, new { @class = "nav-link" })
+                </nav>
+            </div>
+            <div class="form-group row" style="margin-bottom: 10px">
+                <div class="col-sm-10" style="margin-left: 38%">
+                    <button type="submit" class="btn btn-success">Login</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+</form>
+
+<style>
+    body{
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(to right, #808080, rgba(0, 0, 0, 0.1));
+    }
+</style>

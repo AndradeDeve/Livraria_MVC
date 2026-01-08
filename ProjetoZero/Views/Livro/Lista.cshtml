@@ -1,0 +1,101 @@
+@model IEnumerable<ProjetoZero.Models.Livro>
+@{ 
+    int paginaAtual = ViewBag.PaginaAtual;
+    int totalPaginas = ViewBag.TotalPaginas;
+    string buscar = Request.QueryString["busca"];
+
+    var status = new List<SelectListItem>
+    {
+        new SelectListItem{ Value = "true", Text = "Ativo"},
+        new SelectListItem{ Value = "false", Text = "Não Ativo"}
+    };
+    var Alugados = new List<SelectListItem>
+    {
+        new SelectListItem{Value = "true", Text = "Alugados"},
+        new SelectListItem{Value = "false", Text = "Não Alugados"}
+    };
+ }
+
+
+<div class="container overflow-hidden">
+    <h3>Tabela Livros:</h3>
+    <form method="get" action="@Url.Action("BuscarLivroLista", "Livro")" class="bm-3 m-lg-3">
+        <div class="input-group" style="margin-left: 33%">
+            <input type="text"
+                   name="livro"
+                   value="@ViewBag.Livro"
+                   class="form-control"
+                   placeholder="Pesquisar livro..." />
+            <button class="btn btn-primary" type="submit" >
+                Pesquisar
+            </button>
+
+        </div>
+    </form>
+    <table class="table table-dark text-center mb-3">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Titulo</th>
+                <th scope="col">Data Publição</th>
+                <th scope="col">Alugado</th>
+                <th class="col">Data Aluguel</th>
+                <th scope="col">Cliente que Alugou</th>
+                <th scope="col">Preço</th>
+                <th scope="col">Atulizar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Id</td>
+                    <td>@l.TituloLivro</td>
+                    <td>@l.Publicado.ToString("d")</td>
+                    <td>@(l.Alugado == true ? "sim" : "Não")</td>
+                    <td>@(l.DataAlugado == null ? "---" : l.DataAlugado?.ToString("d"))</td>
+                    <td>@(l.NomeUsuario == null ? "---" : l.NomeUsuario)</td>
+                    <td>R$ @l.Preco</td>
+                    <td>
+                        <a href="/Livro/Edit/@l.Id">Editar</a> |
+                        @if (l.Ativo == true)
+                        {
+                            <a href="/Livro/DeletarLivro/@l.Id" onclick="return confirm('Deseja Deletar o livro?')">Deletar</a>
+                        }
+                        else
+                        {
+                            <a href="/Livro/Ativar/@l.Id" onclick="return confirm('Deseja Ativar o livro?')">Ativar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(paginaAtual == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Lista", new {pagina = paginaAtual - 1, livro = ViewBag.Livro})">
+                    Anterior
+                </a>
+            </li>
+
+            @for (int i = 1;    i <= totalPaginas; ++i)
+            {
+                <li class="page-item @(i == paginaAtual ? "active" : "")">
+                    <a class="page-link" 
+                       href="@Url.Action("Lista", new {pagina = i, livro = ViewBag.Livro})">
+                        @i
+                    </a>
+                </li>
+            }
+            <li class="page-item @(paginaAtual == totalPaginas ? "disabled" : "")">
+                <a class="page-link"
+
+                   href="@Url.Action("Lista", new { pagina = paginaAtual + 1, livro = ViewBag.Livro})">
+                    Proximo
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,38 @@
+
+@model ProjetoZero.Models.Cliente
+
+<form method="post">
+    <div class="d-flex align-items-center mb-3" style="height: 85vh; margin-left: 37%; ">
+        <div class="bg-dark text-white p-3 border rounded p-4 ">
+            <div class="mb-3 m-lg-3">
+                <h3>Perfil:</h3>
+                <label style="color: indianred;">
+                    @TempData["Menssage"]
+                </label>
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Nome:</label> <br />
+                @Html.TextBoxFor(m => m.Name, new { requered = "requered" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>E-mail:</label> <br />
+                @Html.TextBoxFor(m => m.Email, new { requered = "requered" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Senha:</label> <br />
+                @Html.TextBoxFor(m => m.Senha, new { requered = "requered" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3">
+                <label>Tipo:</label>
+                @Html.DisplayFor(m => m.Tipo, new { requered = "requered" })<br /> <br />
+            </div>
+            <div class="mb-3 m-lg-3" style="margin-left: 33%"> 
+                <button type="submit" class="btn btn-success">
+                    Salvar
+                </button>
+                <a class="btn btn-danger" href="Delete/" onclick="return confirm('Deseja se desativar ?')">Deletar</a>
+            </div>
+        </div>
+    </div>
+</form>
+

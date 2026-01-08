@@ -1,0 +1,12 @@
+﻿
+@if (Session["UsuarioTipo"]?.ToString() == "comum")
+{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (Session["UsuarioTipo"]?.ToString() == "admin")
+{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+

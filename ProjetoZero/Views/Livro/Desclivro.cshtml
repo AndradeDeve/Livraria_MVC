@@ -1,0 +1,32 @@
+﻿@model ProjetoZero.Models.Livro
+
+
+<form class="container mt5" method="post">
+    <div class="row text-center">
+        <div class="card text-center" style="width: 18rem;">
+        
+            <img class="card-img-top" src="@Model.UrlImagem" style=" max-height: 25vh">
+            <div class="card-body">
+                <h5 class="card-title">@Model.TituloLivro</h5>
+                <p class="card-text">@Model.Descricao</p>
+                <button type="submit"
+                        class="btn btn-primary @(Session["UsuarioTipo"].ToString() == "admin" ? "disabled" : "") @(Session["UsuarioTipo"].ToString() == "admin" ? "disabled" : "") @(Model.Alugado ? "disabled" : "")" @(Model.Alugado ? "aria-desable=true" : "")>
+                    Alugar
+                </button>
+                @Html.ActionLink("Voltar", "Index", "Livro", new { area = "" }, new {@class = "btn btn-primary"})
+                @if (Model.Alugado)
+                {
+                    <p class="text-danger mt-2">
+                        Este livro já está alugado.
+                    </p>
+                }
+                @if (Session["UsuarioTipo"].ToString() == "admin")
+                {
+                    <p class="text-danger mt-2">
+                        Seu nível de usuário não possui permissão para realizar o aluguel de livros.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</form>

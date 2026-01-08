@@ -1,0 +1,88 @@
+﻿@model IEnumerable<ProjetoZero.Models.Cliente>
+@{ 
+    int paginaAtual = ViewBag.PaginaAtual;
+    int totalPaginas = ViewBag.TotalPaginas;
+    string buscar = Request.QueryString["buscar"];
+}
+
+
+<div class="container overflow-hidden">
+    <h3>Tabela Usuários:</h3>
+    <form method="get" action="@Url.Action("BuscarUsuario", "Admin")" class="bm-3 m-lg-3">
+        <div class="input-group" style="margin-left: 33%">
+            <input type="text"
+                   name="buscar"
+                   value="@ViewBag.Busca"
+                   class="form-control"
+                   placeholder="Pesquisar Usuário..." />
+
+            <button class="btn btn-primary" type="submit">
+                Pesquisar
+            </button>
+        </div>
+    </form>
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Data do cadastro</th>
+                <th scope="col">Ultimo acesso</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Ativo</th>
+                <th scope="col">Atualizar</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.Name</td>
+                    <td>@c.DataCadastro.ToString("d")</td>
+                    <td>@c.UltimoAcesso</td>
+                    <td>@c.Tipo</td>
+                    <td>@c.Ativo</td>
+                    <td>
+                        <a href="/Admin/Edit/@c.Id">Editar</a> |
+                        @if (c.Ativo == true)
+                        {
+                            <a href="/Admin/Delete/@c.Id" onclick="return confirm('Deseja desativar o usuáiro?')">Deletar</a>
+                        }
+                        else
+                        {
+                            <a href="/Admin/Ativar/@c.Id" onclick="return confirm('Deseja Ativar o usuário?')">Ativar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(paginaAtual == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Listar", new {pagina = paginaAtual - 1, buscar =  ViewBag.Busca})">
+                    Anterior
+                </a>
+            </li>
+
+            @for (int i = 1; i <= totalPaginas; ++i)
+            {
+                <li class="page-item @(i == paginaAtual ? "active" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("Listar", new {pagina = i, buscar = ViewBag.Busca})">
+                        @i
+                    </a>
+                </li>
+            }
+            <li class="page-item @(paginaAtual == totalPaginas ? "disabled" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Listar", new { pagina = paginaAtual + 1,buscar = ViewBag.Busca})">
+                    Proximo
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>

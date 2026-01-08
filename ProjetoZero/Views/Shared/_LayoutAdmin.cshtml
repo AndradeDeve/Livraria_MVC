@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Livraria</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li >@Html.ActionLink("Livraria", "Index", "Livro", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Home", "Index", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Tabela User", "Listar", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Adicionar User", "Create", "Admin", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Tabela livros", "Lista", "Livro", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Adicionar Livro", "Create", "Livro", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+            </div>
+            <p class="mb-0" style="color: white">Olá,<p /> 
+            <p class="m-lg-3"> @Html.ActionLink(Session["UsuarioNome"].ToString(), "Perfil", "Admin", new { area = ""}, new { @class = "navbar-brand" })</p>
+            @Html.ActionLink("Sair", "Logout", "Login", new { area = "" }, new { @class = "navbar-brand" })
+        </div>
+    </nav>
+    <div class="container vh-100 body-content overflow-x-hidden">
+        @RenderBody()
+        <hr />
+        <footer>
+            <label>Feito por Guilherme de Andrade da Silva</label>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(to right, #808080, rgba(0, 0, 0, 0.1));
+    }
+    .nav-link:focus,
+    .nav-link:active{
+        font-weight: bold;
+        border-bottom: 2px solid #fff;
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.href === window.location.href) {
+            link.classList.add('active', 'fw-bold');
+        }
+    });
+</script>

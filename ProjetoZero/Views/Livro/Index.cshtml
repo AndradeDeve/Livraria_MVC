@@ -1,0 +1,46 @@
+@model IEnumerable<ProjetoZero.Models.Livro>
+
+
+<div class="container overflow-hidden" >
+    <h3>Livraria:</h3>
+    <form method="get" action="@Url.Action("BuscarLivro", "Livro")" class="bm-3 m-lg-3">
+        <div class="input-group" style="margin-left: 33%">
+            <input type="text"
+                   name="livro"
+                   class="form-control"
+                   placeholder="Pesquisar livro..." />
+
+            <button class="btn btn-primary" type="submit">
+                Pesquisar
+            </button>
+        </div>
+    </form>
+    <label style="margin-left: 38%; color: indianred;">@TempData["Menssage"]</label>
+    @if (Model != null)
+            {
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    @foreach (var c in Model)
+                    {   
+
+                        <div class="col">
+                            <div class="card" style="width: 18rem;">
+                                <img src="@c.UrlImagem" class="card-img-top" style=" max-height: 25vh">
+                                <div class="card-body">
+                                    <h5 class="card-title">@c.TituloLivro</h5>
+                                    <p class="card-text">R$@c.Preco</p>
+                                    @if (c.Alugado)
+                                    {
+                                        <p class="text-danger mt-2">
+                                            Este livro já está alugado.
+                                        </p>
+                                    }
+                                    <a href="@Url.Action("Desclivro", "Livro", new { id = c.Id })" class="btn btn-primary">Alugar</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+    
+    
+</div>
